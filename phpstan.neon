@@ -15,7 +15,5 @@ parameters:
 		- src
 
 	ignoreErrors:
-		# Inherited property from DefaultFormRenderer - we cannot change the base class type
-		- '#Property .+::\$wrappers type has no value type specified in iterable type array#'
 		# Type is inferred from union type, validation is for runtime safety
 		- '#Call to function is_string\(\) with string will always evaluate to true#'
