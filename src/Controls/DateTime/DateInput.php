@@ -19,10 +19,10 @@ class DateInput extends AbstractDateTimeInput
 
 	public static function register(?string $defaultFormat = null): void
 	{
-		Container::extensionMethod(
-			'addDate',
-			fn ($container, $name, $label = null, $format = null, ?DateTimeZone $inputTimezone = null): DateInput => $container[$name] = new DateInput($label, $format ?? $defaultFormat)
-		);
+		/** @param string|string[]|null $format */
+		$callback = static fn (Container $container, string $name, ?string $label = null, string|array|null $format = null, ?DateTimeZone $inputTimezone = null): DateInput => $container[$name] = new DateInput($label, $format ?? $defaultFormat);
+
+		Container::extensionMethod('addDate', $callback);
 	}
 
 	public function getControl(): Html

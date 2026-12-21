@@ -18,10 +18,10 @@ class TimeInput extends AbstractDateTimeInput
 
 	public static function register(?string $defaultFormat = null): void
 	{
-		Container::extensionMethod(
-			'addTime',
-			fn ($container, $name, $label = null, $format = null): TimeInput => $container[$name] = new TimeInput($label, $format ?? $defaultFormat)
-		);
+		/** @param string|string[]|null $format */
+		$callback = static fn (Container $container, string $name, ?string $label = null, string|array|null $format = null): TimeInput => $container[$name] = new TimeInput($label, $format ?? $defaultFormat);
+
+		Container::extensionMethod('addTime', $callback);
 	}
 
 	public function getControl(): Html

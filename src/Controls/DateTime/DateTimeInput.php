@@ -32,10 +32,10 @@ class DateTimeInput extends AbstractDateTimeInput
 
 	public static function register(?string $defaultFormat = null): void
 	{
-		Container::extensionMethod(
-			'addDateTime',
-			fn ($container, $name, $label = null, $format = null, ?DateTimeZone $inputTimezone = null): DateTimeInput => $container[$name] = new DateTimeInput($label, $format ?? $defaultFormat, $inputTimezone)
-		);
+		/** @param string|string[]|null $format */
+		$callback = static fn (Container $container, string $name, ?string $label = null, string|array|null $format = null, ?DateTimeZone $inputTimezone = null): DateTimeInput => $container[$name] = new DateTimeInput($label, $format ?? $defaultFormat, $inputTimezone);
+
+		Container::extensionMethod('addDateTime', $callback);
 	}
 
 	public function getValueInTz(?DateTimeZone $timezone = null): mixed
